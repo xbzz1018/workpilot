@@ -72,6 +72,15 @@ python -m uvicorn workpilot.api:app --env-file .env --host 127.0.0.1 --port 8000
 | 后台任务与恢复 | [ApplicationService](src/workpilot/service.py) |
 | Docker 启动 | [运行说明](docs/usage.md#docker-运行) |
 
+修改 API 路由、请求或响应模型后，可在当前项目环境重新生成接口定义并检查差异：
+
+```powershell
+python scripts/export_openapi.py
+git diff -- openapi/openapi.json
+```
+
+导出只读取应用的接口定义，无需启动服务或配置模型密钥。
+
 ## 评测
 
 [v2 数据集](evals-v2/README.md)包含 10 个 Dev 和 20 个 Test 合成案例，检查事实覆盖、引用有效性、冲突识别和报告格式。离线测试与模型评测分别运行：
