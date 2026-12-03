@@ -50,6 +50,15 @@
 - `GET /api/v1/tasks/{task_id}/artifacts/report.md`
 - `GET /api/v1/tasks/{task_id}/artifacts/report.json`
 
+从 PowerShell 下载时，把 `TASK_ID` 替换为上传接口返回的任务 ID：
+
+```powershell
+curl.exe --fail --show-error --output report.md "http://127.0.0.1:8000/api/v1/tasks/TASK_ID/artifacts/report.md"
+curl.exe --fail --show-error --output report.json "http://127.0.0.1:8000/api/v1/tasks/TASK_ID/artifacts/report.json"
+```
+
+文件保存到当前目录。任务存在但指定产物还未生成时，接口返回 `409`，可先查看任务状态。
+
 默认工作目录为 `workspace/`，每个任务保存材料、阶段产物、草稿和最终报告。
 
 ## 取消与重试
