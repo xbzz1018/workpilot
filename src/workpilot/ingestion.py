@@ -40,6 +40,7 @@ def _text_records(text: str) -> list[tuple[str, str]]:
 def _csv_records(text: str, path: Path) -> list[tuple[str, str]]:
     try:
         reader = csv.reader(io.StringIO(text, newline=""), strict=True)
+        number = 1
         headers = next(reader, None)
         if not headers or any(not name.strip() for name in headers):
             raise IngestionError(f"{path.name} must have a non-empty CSV header")
@@ -63,7 +64,7 @@ def _csv_records(text: str, path: Path) -> list[tuple[str, str]]:
                 records.append((f"row:{number}", excerpt))
         return records
     except csv.Error as exc:
-        raise IngestionError(f"{path.name} is not valid CSV: {exc}") from exc
+        raise IngestionError(f"{path.name} row {number} is not valid CSV: {exc}") from exc
 
 
 def import_package(input_dir: str | Path) -> ImportedPackage:
