@@ -103,3 +103,17 @@ def test_csv_width_error_reports_starting_source_line(tmp_path: Path, invalid_ro
     (tmp_path / "invalid.csv").write_text(text, encoding="utf-8")
     with pytest.raises(IngestionError, match=f"row 5 has {message}"):
         import_package(tmp_path)
+
+
+@pytest.mark.parametrize(
+    "text, start",
+    [
+        ('task,"unterminated\nheader', 1),
+        ('task,note\nrelease,done\nreview,"missing\nquote', 3),
+        ('task,note\nrelease,"two\nlines"\n\nreview,"done"oops', 5),
+    ],
+)
+def test_csv_syntax_error_names_the_record_start(tmp_path: Path, text: str, start: int) -> None:
+    (tmp_path / "weekly.csv").write_bytes(text.replace("\n", "\r\n").encode())
+    with pytest.raises(IngestionError, match=rf"weekly\.csv row {start} is not valid CSV"):
+        import_package(tmp_path)
